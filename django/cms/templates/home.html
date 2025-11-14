@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="hero">
+  <div class="container">
+    <h1>Fireworks Store</h1>
+    <p>Licensed fireworks seller · Safe & genuine brands · GST included.</p>
+    <a href="{% url 'catalog:category' 'all' %}" class="btn btn-primary">Shop All Products</a>
+  </div>
+</div>
+
+<div class="container">
+  <h2>Shop by Category</h2>
+  <div class="grid">
+    {% for cat in categories %}
+      <div class="card">
+        <a href="{% url 'catalog:category' cat.slug %}">
+          <h3>{{ cat.name }}</h3>
+          <p>{{ cat.products.count }} products</p>
+        </a>
+      </div>
+    {% empty %}
+      <p>No categories yet.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="container">
+  <h2>Season Specials</h2>
+  <div class="grid">
+    {% for product in season_special %}
+      <div class="card">
+        <a href="{% url 'catalog:product_detail' product.slug %}">
+          {% if product.images.first %}
+            <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}">
+          {% endif %}
+          <h3>{{ product.name }}</h3>
+        </a>
+        <p class="price">
+          ₹{{ product.sale_price }}
+          <span class="mrp">₹{{ product.mrp }}</span>
+          <span class="discount">-{{ product.discount_percent }}%</span>
+        </p>
+      </div>
+    {% empty %}
+      <p>No products yet.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="container">
+  <h2>Customer Testimonials</h2>
+  <div class="testimonials">
+    {% for t in testimonials %}
+      <div class="testimonial">
+        <p>"{{ t.message }}"</p>
+        <p class="author">{{ t.name }}{% if t.location %}, {{ t.location }}{% endif %}</p>
+      </div>
+    {% empty %}
+      <p>No testimonials yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

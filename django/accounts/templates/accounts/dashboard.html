@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}My Account{% endblock %}
+{% block content %}
+<div class="container">
+  <h2>My Account</h2>
+  <p>Welcome, {{ request.user.username }}!</p>
+  <h3>Addresses</h3>
+  <ul>
+    {% for addr in addresses %}
+      <li>{{ addr.name }} - {{ addr.address_line }} - {{ addr.city }} ({{ addr.pincode }})</li>
+    {% empty %}
+      <li>No addresses yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

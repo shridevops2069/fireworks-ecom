@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="container product-detail">
+  <div class="image">
+    {% if product.images.first %}
+      <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}">
+    {% else %}
+      <div class="placeholder-img">No Image</div>
+    {% endif %}
+  </div>
+  <div class="info">
+    <h2>{{ product.name }}</h2>
+    <p>{{ product.short_description }}</p>
+    <p class="price">
+      ₹{{ product.sale_price }}
+      <span class="mrp">₹{{ product.mrp }}</span>
+      <span class="discount">-{{ product.discount_percent }}%</span>
+    </p>
+    <p>Pack size: {{ product.pack_size }}</p>
+    <p>Stock: {{ product.stock_qty }}</p>
+    <form method="post" action="{% url 'cart:cart_add' product.id %}">
+      {% csrf_token %}
+      <label>Quantity:</label>
+      <input type="number" name="quantity" value="1" min="1">
+      <button type="submit" class="btn btn-primary">Add to Cart</button>
+    </form>
+  </div>
+</div>
+
+<div class="container">
+  <h3>Related Products</h3>
+  <div class="grid">
+    {% for p in related %}
+      <div class="card">
+        <a href="{% url 'catalog:product_detail' p.slug %}">
+          {% if p.images.first %}
+            <img src="{{ p.images.first.image.url }}" alt="{{ p.name }}">
+          {% endif %}
+          <h4>{{ p.name }}</h4>
+        </a>
+        <p class="price">₹{{ p.sale_price }}</p>
+      </div>
+    {% empty %}
+      <p>No related products.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Order Placed{% endblock %}
+{% block content %}
+<div class="container">
+  <h2>Thank you for your order!</h2>
+  <p>Your order number is <strong>{{ order.order_number }}</strong>.</p>
+  <p>Status: {{ order.get_status_display }}</p>
+  <a href="{% url 'home' %}" class="btn btn-primary">Continue Shopping</a>
+</div>
+{% endblock %}

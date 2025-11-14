@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<div class="container">
+  <h2>Checkout</h2>
+  <h3>Order Summary</h3>
+  <ul>
+    {% for item in cart %}
+      <li>{{ item.product.name }} × {{ item.quantity }} = ₹{{ item.total_price }}</li>
+    {% endfor %}
+  </ul>
+  <p>Subtotal: ₹{{ cart.get_total_price }}</p>
+  <p>Shipping: ₹{% if cart.get_total_price < 5000 %}200{% else %}0{% endif %}</p>
+  <p><strong>Total Payable: ₹{% if cart.get_total_price < 5000 %}{{ cart.get_total_price|add:200 }}{% else %}{{ cart.get_total_price }}{% endif %}</strong></p>
+
+  <h3>Shipping Details</h3>
+  <form method="post">
+    {% csrf_token %}
+    <label>Name:</label>
+    <input type="text" name="name" required value="{{ request.user.get_full_name }}">
+    <label>Phone:</label>
+    <input type="text" name="phone" required>
+    <label>Address:</label>
+    <textarea name="address" required></textarea>
+    <label>City:</label>
+    <input type="text" name="city" required>
+    <label>State:</label>
+    <input type="text" name="state" required>
+    <label>Pincode:</label>
+    <input type="text" name="pincode" required>
+    <label>Payment Method:</label>
+    <select name="payment_method">
+      <option value="COD">Cash on Delivery</option>
+      <option value="OFFLINE_UPI">Pay via UPI (offline confirmation)</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Place Order</button>
+  </form>
+</div>
+{% endblock %}
